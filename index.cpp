@@ -3,8 +3,8 @@
 using namespace std;
 
 int main(){
-    string nama,kelas,prodi, nim, predikat;
-    int tugas,kuis,uts,uas,avg,absensi, nilai_i = 0, i,total_nilai=0, nilai_ke=1, sisa_kuis, sisa_tugas;
+    string nama,prodi, nim, predikat;
+    int tugas,kuis,uts,uas,avg=0,absensi, nilai_i = 0, i,total_nilai=0, nilai_ke=1, sisa_kuis, sisa_tugas;
 
     cout << "===== SISTEM PENILAIAN MAHASISWA =====" << endl;
     
@@ -36,6 +36,11 @@ int main(){
     cout << "Masukan Total Nilai Yang ingin di masukan: ";
     cin >> total_nilai;
 
+    if (total_nilai > 15) {
+        cout << "Nilai tugas tidak boleh lebih dari 30!" << endl;
+        return 0;
+    }
+
     for (i = 0; i < total_nilai; i++){
         cout << "Masukan Nilai " << nilai_ke << " : ";
         cin >> nilai_i;
@@ -59,6 +64,11 @@ int main(){
     cout << "Masukan Total Nilai Yang ingin di masukan: ";
     cin >> total_nilai;
     
+    if (total_nilai > 15) {
+        cout << "Nilai yang bisa anda input hanya 15!" << endl;
+        return 0;
+    }
+
     for (i = 0; i < total_nilai; i++){
         cout << "Masukan Nilai " << nilai_ke << " : ";
         cin >> nilai_i;
@@ -68,6 +78,7 @@ int main(){
         nilai_ke++;
     }
 
+
     cout << endl;
     
     uas = avg / total_nilai;
@@ -75,19 +86,30 @@ int main(){
 
     cout << "========================================" << endl << endl;
 
-
     cout << "============= DATA NILAI ===============" << endl;
-    
-    cout << "Masukan Tugas yang anda Kerjakan: ";
-    cin >> tugas;
-    
-    cout << "Masukan Quiz yang anda Kerjakan: ";
-    cin >> kuis;
-    
     cout << "Rata Rata Nilai UTS anda: " << uts << endl;
     
     cout << "Rata Rata Nilai UAS anda: " << uas << endl;
+    cout << "========================================" << endl << endl;
     
+    
+    cout << "========== KEAKTIFAN & KEHADIRAN =======" << endl;
+    cout << "Masukan Tugas yang anda Kerjakan: ";
+    cin >> tugas;
+
+    if (tugas > 30) {
+        cout << "Nilai tugas tidak boleh lebih dari 30!" << endl;
+        return 0;
+    }
+
+    cout << "Masukan Quiz yang anda Kerjakan: ";
+    cin >> kuis;
+    
+    if (kuis > 25) {
+        cout << "Nilai kuis tidak boleh lebih dari 25!" << endl;
+        return 0;
+    }
+
     cout << "Masukan Absesnsi anda: ";
     cin >> absensi;
     cout << "========================================" << endl << endl;
@@ -120,7 +142,7 @@ int main(){
     }
     
     cout << "==============DATA DIRI================" << endl;
-    
+
     cout << "Nama: " << nama << endl;
     cout << "NIM: " << nim << endl;
     cout << "Prodi: " << prodi << endl;
@@ -128,16 +150,23 @@ int main(){
     cout << "========================================" << endl << endl;
     
     cout << "============= DATA NILAI ===============" << endl;
-    cout << "Tugas Terkumpul: " << tugas << " dari 30" << endl;
-    cout << "Melaksanakan Kuis: " << kuis << " dari 30" << endl;
+
     cout << "Rata-rata Nilai UTS: " << uts << endl;
     cout << "Rata-rata Nilai UAS: " << uas << endl;
+
+    cout << "========================================" << endl << endl;
+    
+    cout << "========== KEAKTIFAN & KEHADIRAN =======" << endl;
+
+    cout << "Tugas Terkumpul: " << tugas << " dari 30" << endl;
+    cout << "Melaksanakan Kuis: " << kuis << " dari 30" << endl;
     cout << "Rata-rata Absensi: " << absensi << "%" << endl;
+    
     cout << "========================================" << endl << endl;
     
     cout << "============= SISA ===============" << endl;
-    sisa_kuis = 25 - kuis;
     sisa_tugas = 30 - tugas;
+    sisa_kuis = 25 - kuis;
     
     cout << "Sisa Quiz yang anda miliki adalah: " << sisa_kuis << endl;
     cout << "Sisa Tugas yang anda miliki adalah: " << sisa_tugas << endl;
